@@ -6,6 +6,7 @@ Qualcomm's display code for phones with a Snapdragon 865 or 870, with two fixes.
 
 ## What is different here
 
+- **Xiaomi's camera driver finds the display service it was built for.** The camera files ask for version 1.9 of `IDisplayConfig`, but the composer only offered 2.0. It now offers both, and 1.9 passes its calls on to the same code. Without it, the camera cannot tell the display that it has started, which is used to manage memory bandwidth.
 - **Unknown picture formats are refused cleanly.** When an app asks whether a newer format is supported, the answer is now a plain no. Before, the graphics library was asked to lay out a format it does not know, and the question itself could end in an error.
 - **Bad sizes and failed requests are caught.** Picture sizes that do not fit are refused instead of cut off, and memory is given back when a request fails halfway (`gr_buf_mgr.cpp`).
 
