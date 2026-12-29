@@ -14,13 +14,13 @@ No new picture formats are added, and the formats that worked before stay the sa
 
 ## Use it
 
-Synkaeon already has a checkout at this path. Switch it to our branch after syncing:
+This is a device repository. The Synkaeon tree already has the unchanged LineageOS version at `hardware/qcom-caf/sm8250/display`, so ours lies next to it. Run this at the top of your source tree:
 
 ```sh
-cd hardware/qcom-caf/sm8250/display
-git fetch https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display aosp-17
-git checkout FETCH_HEAD
+git clone -b aosp-17 https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display hardware/qcom-caf/sm8250-xiaomi/display
 ```
+
+`audio`, `display` and `media` belong together: clone all three. Our common device tree selects them with `QCOM_SOONG_NAMESPACE` in `BoardConfigCommon.mk`.
 
 Full steps: [organization page](https://github.com/PocoF3Releases).
 

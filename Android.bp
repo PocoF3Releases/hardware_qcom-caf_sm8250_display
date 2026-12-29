@@ -1,3 +1,12 @@
+soong_namespace {
+    imports: [
+        "hardware/qcom-caf/sm8250-xiaomi/audio",
+        "hardware/qcom-caf/sm8250-xiaomi/media",
+        "vendor/qcom/opensource/commonsys-intf/display",
+        "vendor/qcom/opensource/display",
+    ],
+}
+
 soong_config_module_type {
     name: "qtidisplay_cc_defaults",
     module_type: "cc_defaults",
